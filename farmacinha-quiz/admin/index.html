@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Métricas | Farmacinha Natural</title>
+    <link rel="stylesheet" href="./admin.css" />
+  </head>
+  <body>
+    <main class="admin-shell">
+      <section class="admin-login" id="login-panel">
+        <div>
+          <p class="eyebrow">Painel privado</p>
+          <h1>Farmacinha Natural</h1>
+          <p>Digite sua senha para ver as métricas do funil.</p>
+        </div>
+        <form id="login-form">
+          <input id="admin-password" type="password" placeholder="Senha do painel" autocomplete="current-password" />
+          <button type="submit">Entrar</button>
+        </form>
+        <p class="status" id="login-status"></p>
+      </section>
+
+      <section class="dashboard is-hidden" id="dashboard">
+        <header class="dashboard-header">
+          <div>
+            <p class="eyebrow">Métricas do funil</p>
+            <h1>Farmacinha Natural</h1>
+            <p id="updated-at">Carregando...</p>
+          </div>
+          <div class="filters">
+            <select id="range-select" aria-label="Período">
+              <option value="7">7 dias</option>
+              <option value="30" selected>30 dias</option>
+              <option value="90">90 dias</option>
+            </select>
+            <button type="button" id="refresh-button">Atualizar</button>
+            <button type="button" id="logout-button">Sair</button>
+          </div>
+        </header>
+
+        <section class="metric-grid" id="metric-grid"></section>
+
+        <section class="panel">
+          <h2>Funil por etapa</h2>
+          <div id="funnel-list" class="funnel-list"></div>
+        </section>
+
+        <section class="panel">
+          <h2>Respostas por pergunta</h2>
+          <div id="answers-list" class="answers-list"></div>
+        </section>
+
+        <section class="panel">
+          <h2>UTMs e campanhas</h2>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Origem</th>
+                  <th>Campanha</th>
+                  <th>Sessões</th>
+                  <th>Oferta</th>
+                  <th>Cliques</th>
+                  <th>Oferta → Clique</th>
+                </tr>
+              </thead>
+              <tbody id="utm-table"></tbody>
+            </table>
+          </div>
+        </section>
+
+        <section class="panel">
+          <h2>Eventos recentes</h2>
+          <div id="recent-list" class="recent-list"></div>
+        </section>
+      </section>
+    </main>
+
+    <script src="./admin.js"></script>
+  </body>
+</html>
